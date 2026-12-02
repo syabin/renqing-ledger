@@ -189,7 +189,7 @@ export function QuickAddPage({
           </p>
         </div>
         <button className="btn ghost" onClick={() => go({ name: 'home' })}>
-          返回首页
+          ← 返回首页
         </button>
       </div>
 
@@ -312,10 +312,10 @@ export function QuickAddPage({
                 onClick={() => save(true)}
                 disabled={!canSave()}
               >
-                保存并继续
+                <span className="ico">＋</span> 保存并继续
               </button>
               <button className="btn lg" onClick={() => save(false)} disabled={!canSave()}>
-                保存并查看
+                保存并查看 <span className="ico">→</span>
               </button>
             </div>
           </div>
