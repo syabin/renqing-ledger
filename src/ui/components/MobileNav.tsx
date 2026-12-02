@@ -38,8 +38,7 @@ const ICONS: Record<MobileTab, JSX.Element> = {
   ),
   add: (
     <svg viewBox="0 0 24 24" aria-hidden>
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M12 8.2v7.6M8.2 12h7.6" />
+      <path d="M12 5.5v13M5.5 12h13" />
     </svg>
   ),
   suggest: (
@@ -92,6 +91,7 @@ export function MobileNav({ route, go }: { route: Route; go: (r: Route) => void 
           key={tab}
           type="button"
           className={`mobile-nav-item${active === tab ? ' on' : ''}`}
+          data-tab={tab}
           aria-current={active === tab ? 'page' : undefined}
           onClick={() => {
             tap(tab);
