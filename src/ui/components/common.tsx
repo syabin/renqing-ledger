@@ -220,14 +220,14 @@ export function Field({
 /* ------------------------------------------------------------------ 头像 */
 
 const AVATAR_COLORS = [
-  '#2f6b57',
-  '#2b3f5c',
-  '#7a5c3a',
-  '#5b4a6b',
-  '#3a6b6b',
-  '#6b4a3a',
-  '#4a5b3a',
-  '#5c3a4a',
+  '#2563eb',
+  '#0c447c',
+  '#1d9e75',
+  '#7f77dd',
+  '#ba7517',
+  '#185fa5',
+  '#c0392b',
+  '#3b6d11',
 ];
 
 export function avatarColor(name: string): string {
