@@ -264,15 +264,15 @@ export function ContactDetailPage({ id, go }: { id: string; go: (r: Route) => vo
             </div>
           </div>
 
-          <div className="btn-row">
-            <button className="btn sm" onClick={() => setEditing(true)}>
-              编辑
+          <div className="action-set">
+            <button className="btn primary sm" onClick={() => setEditing(true)}>
+              ✎ 编辑
             </button>
-            <button className="btn sm" onClick={() => setMerging(true)}>
+            <button className="btn ghost sm" onClick={() => setMerging(true)}>
               合并户头
             </button>
             <button
-              className="btn sm"
+              className="btn ghost sm"
               onClick={() => {
                 archiveContact(contact.id, !contact.archived);
                 toast(contact.archived ? '已取消归档' : '已归档，统计仍会算入');
@@ -280,7 +280,7 @@ export function ContactDetailPage({ id, go }: { id: string; go: (r: Route) => vo
             >
               {contact.archived ? '取消归档' : '归档'}
             </button>
-            <button className="btn sm danger" onClick={() => setConfirmDelete(true)}>
+            <button className="btn ghost sm danger" onClick={() => setConfirmDelete(true)}>
               删除
             </button>
           </div>
