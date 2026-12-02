@@ -1,47 +1,48 @@
 /* ==========================================================================
    人情账 · 样式
-   配色思路：纸色底 + 墨绿主色 + 藏青辅助，红只留给「收来」标记。
-   不用大红大紫的喜帖风，长辈看着不累，白事场次也不刺眼。
+   配色思路：浅蓝底 + 深蓝主色 + 红白方向标记。
+   卡片化、紧凑、触控目标够大，长辈和小屏都好认。
+   礼簿导出仍保留宣纸传统版式（见 domain/sheetCanvas.ts），这里只改应用界面。
    ========================================================================== */
 
 :root {
-  /* 底色：宣纸 */
-  --paper: #f7f5f0;
-  --paper-2: #fffdf8;
+  /* 底色：浅蓝 */
+  --paper: #eef4fc;
+  --paper-2: #f7faff;
   --card: #ffffff;
 
-  /* 主色：墨绿 */
-  --ink: #1f3a34;
-  --ink-soft: #2f5349;
-  --ink-line: #d9ded9;
+  /* 主色：蓝 */
+  --ink: #12315c;
+  --ink-soft: #2563eb;
+  --ink-line: #d6e4f5;
 
-  /* 辅助：藏青 */
-  --navy: #2b3f5c;
+  /* 辅助：深蓝 */
+  --navy: #0c447c;
 
-  /* 方向色：随出 = 墨绿，收来 = 朱红。全程一致，不改。 */
-  --give: #2f6b57;
-  --give-bg: #e8f1ec;
-  --receive: #b23a2e;
-  --receive-bg: #fbeceb;
+  /* 方向色：随出 = 蓝，收来 = 朱红。全程一致，不改。 */
+  --give: #2563eb;
+  --give-bg: #e6f1fb;
+  --receive: #c0392b;
+  --receive-bg: #fcebeb;
 
   /* 文字 */
-  --text: #24302c;
-  --text-2: #5c6b66;
-  --text-3: #8b9894;
+  --text: #172b4d;
+  --text-2: #5a6b85;
+  --text-3: #8fa0b8;
 
   /* 状态 */
-  --warn: #b07d1a;
-  --warn-bg: #fdf5e3;
-  --danger: #a83226;
-  --danger-bg: #fbeceb;
+  --warn: #a86a0b;
+  --warn-bg: #fff5e2;
+  --danger: #b3261e;
+  --danger-bg: #fceceb;
 
-  --line: #e5e2da;
-  --line-strong: #d3cfc4;
+  --line: #dce7f5;
+  --line-strong: #c3d5ec;
 
   --radius: 10px;
   --radius-lg: 14px;
-  --shadow: 0 1px 2px rgba(36, 48, 44, 0.05), 0 4px 14px rgba(36, 48, 44, 0.05);
-  --shadow-lg: 0 8px 32px rgba(36, 48, 44, 0.14);
+  --shadow: 0 1px 2px rgba(18, 49, 92, 0.05), 0 4px 14px rgba(18, 49, 92, 0.06);
+  --shadow-lg: 0 10px 32px rgba(18, 49, 92, 0.16);
 
   /* 字号基准，大字号模式由 JS 改这个值 */
   --fs: 16px;
@@ -51,12 +52,12 @@
 
 /* 白事等素色场次：整体降饱和 */
 .theme-sombre {
-  --paper: #f4f4f2;
-  --ink: #3a4340;
-  --give: #4a5a55;
-  --receive: #7a5c58;
-  --give-bg: #eaeeec;
-  --receive-bg: #f0eae9;
+  --paper: #f1f3f5;
+  --ink: #3f4a58;
+  --give: #4c6a8f;
+  --receive: #8a6a66;
+  --give-bg: #e9eef5;
+  --receive-bg: #f1ebea;
 }
 
 * {
@@ -1502,5 +1503,230 @@ table.data tfoot td {
 
   .mobile-nav-item .lbl {
     font-size: 0.8em;
+  }
+}
+
+/* ==========================================================================
+   UI 改版：蓝白卡片风（syabin fork）
+   只覆盖外观 class，不动结构与业务逻辑。
+   ========================================================================== */
+
+.topbar {
+  background: #f4f9ff;
+  color: var(--text);
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.topbar-inner {
+  padding: 8px 20px;
+  gap: 14px;
+}
+
+.brand {
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.brand small {
+  color: var(--text-2);
+}
+
+.nav button {
+  color: var(--text-2);
+  border-radius: 8px;
+  padding: 6px 14px;
+}
+
+.nav button:hover {
+  background: #e3eeff;
+  color: var(--ink);
+}
+
+.nav button.on {
+  background: var(--ink-soft);
+  color: #fff;
+  font-weight: 500;
+}
+
+.btn {
+  border-radius: 8px;
+}
+
+.btn.primary {
+  background: var(--ink-soft);
+  border-color: var(--ink-soft);
+  box-shadow: 0 2px 7px rgba(37, 99, 235, 0.18);
+}
+
+.btn.primary:hover {
+  background: #1e4fb3;
+}
+
+.btn.ghost {
+  color: var(--ink-soft);
+}
+
+.btn.ghost:hover {
+  background: #e3eeff;
+}
+
+.card,
+.stat {
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.card {
+  padding: 16px;
+}
+
+.card h3 {
+  font-size: 1em;
+  color: var(--ink);
+}
+
+.card h3::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 14px;
+  margin-right: 8px;
+  border-radius: 2px;
+  background: var(--ink-soft);
+  vertical-align: -2px;
+}
+
+.grid {
+  gap: 12px;
+}
+
+.stat {
+  padding: 14px 16px;
+}
+
+.stat .k {
+  font-size: 0.8em;
+}
+
+.list-item {
+  padding: 11px 14px;
+  min-height: 56px;
+}
+
+.list-item:hover {
+  background: #f5f9ff;
+}
+
+.tag {
+  border-radius: 6px;
+}
+
+.chip {
+  border-radius: 8px;
+}
+
+.chip.on {
+  background: var(--ink-soft);
+  border-color: var(--ink-soft);
+}
+
+.seg {
+  border-radius: 8px;
+}
+
+.seg button.on {
+  background: var(--ink-soft);
+}
+
+.seg.direction button.on[data-dir='give'] {
+  background: var(--give);
+}
+
+.seg.direction button.on[data-dir='receive'] {
+  background: var(--receive);
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--ink-soft);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.suggest-box {
+  background: #f4f8ff;
+  border: 1px solid #cfe0f7;
+}
+
+.theme-sombre .suggest-box {
+  background: #f4f5f7;
+  border-color: #dfe3e8;
+}
+
+.suggest-main {
+  font-weight: 600;
+}
+
+.notice.info {
+  background: #e6f1fb;
+  color: #12315c;
+  border-color: #cfe0f7;
+}
+
+.notice.ok {
+  background: #e6f1fb;
+  color: #185fa5;
+  border-color: #cfe0f7;
+}
+
+.modal {
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.toast {
+  background: rgba(18, 49, 92, 0.95);
+}
+
+.mobile-nav {
+  background: rgba(255, 255, 255, 0.97);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -2px 12px rgba(18, 49, 92, 0.06);
+}
+
+.mobile-nav-item.on {
+  color: var(--ink-soft);
+}
+
+.mobile-nav-item:active {
+  background: rgba(37, 99, 235, 0.07);
+}
+
+.page-head h1 {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.lock-screen {
+  background: var(--ink);
+}
+
+.lock-card .seal {
+  background: var(--ink-soft);
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .list-item {
+    padding: 12px 13px;
   }
 }
