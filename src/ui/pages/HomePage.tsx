@@ -81,7 +81,7 @@ export function HomePage({ go }: { go: (r: Route) => void }) {
               <>
                 <div className="btn-row" style={{ justifyContent: 'center' }}>
                   <button className="btn primary lg" onClick={() => go({ name: 'quick-add' })}>
-                    记第一笔
+                    <span className="ico">＋</span> 记第一笔
                   </button>
                   <button
                     className="btn lg"
@@ -150,18 +150,22 @@ export function HomePage({ go }: { go: (r: Route) => void }) {
         </div>
       ) : null}
 
-      <div className="card">
-        <div className="btn-row">
-          <button className="btn primary lg" onClick={() => go({ name: 'quick-add' })}>
-            记一笔
-          </button>
-          <button className="btn lg" onClick={() => go({ name: 'events' })}>
-            新建场次
-          </button>
-          <button className="btn lg" onClick={() => go({ name: 'suggest' })}>
-            查还礼
-          </button>
-        </div>
+      <div className="quick-grid">
+        <button className="quick-tile" onClick={() => go({ name: 'quick-add' })}>
+          <span className="qt-ico">记</span>
+          <span className="qt-label">记一笔</span>
+          <span className="qt-sub">收礼 / 送礼</span>
+        </button>
+        <button className="quick-tile tone-2" onClick={() => go({ name: 'events' })}>
+          <span className="qt-ico">场</span>
+          <span className="qt-label">新建场次</span>
+          <span className="qt-sub">红白喜事分组</span>
+        </button>
+        <button className="quick-tile tone-3" onClick={() => go({ name: 'suggest' })}>
+          <span className="qt-ico">礼</span>
+          <span className="qt-label">查还礼</span>
+          <span className="qt-sub">该回多少</span>
+        </button>
       </div>
 
       <div className="grid grid-2">
@@ -272,7 +276,7 @@ export function HomePage({ go }: { go: (r: Route) => void }) {
         </div>
       </div>
 
-      <div className="card" style={{ marginTop: 16 }}>
+      <div className="card soft" style={{ marginTop: 16 }}>
         <div className="row-between">
           <div>
             <strong>数据在{thisDevice()}上</strong>
