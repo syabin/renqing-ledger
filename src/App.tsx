@@ -157,8 +157,11 @@ export default function App() {
         <header className="topbar no-print">
           <div className="topbar-inner">
             <div className="brand">
-              人情账
-              <small>本地往来礼金账本</small>
+              <span className="brand-mark">礼</span>
+              <span>
+                人情账
+                <small>本地往来礼金账本</small>
+              </span>
             </div>
 
             <nav className="nav">
@@ -183,7 +186,7 @@ export default function App() {
               className="btn sm primary no-print"
               onClick={() => go({ name: 'quick-add' })}
             >
-              记一笔
+              <span className="ico">＋</span> 记一笔
             </button>
           </div>
         </header>
