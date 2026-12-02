@@ -498,14 +498,17 @@ export function EventDetailPage({ id, go }: { id: string; go: (r: Route) => void
             ) : null}
           </div>
 
-          <div className="btn-row">
-            <button className="btn sm" onClick={() => setEditing(true)}>
-              编辑
+          <div className="action-set">
+            <button
+              className="btn primary sm"
+              onClick={() => go({ name: 'quick-add', eventId: event.id })}
+            >
+              <span className="ico">＋</span> 记一笔
             </button>
-            <button className="btn sm primary" onClick={() => go({ name: 'quick-add', eventId: event.id })}>
-              ＋ 记一笔
+            <button className="btn ghost sm" onClick={() => setEditing(true)}>
+              ✎ 编辑
             </button>
-            <button className="btn sm danger" onClick={() => setConfirmDelete(true)}>
+            <button className="btn ghost sm danger" onClick={() => setConfirmDelete(true)}>
               删除
             </button>
           </div>
@@ -531,14 +534,14 @@ export function EventDetailPage({ id, go }: { id: string; go: (r: Route) => void
       <div className="card tight">
         <div style={{ padding: '15px 17px 11px' }} className="row-between">
           <h3 style={{ margin: 0 }}>条目（{entries.length}）</h3>
-          <div className="btn-row">
-            <button className="btn sm" onClick={() => setShowLedger(true)}>
+          <div className="action-set">
+            <button className="btn ghost sm" onClick={() => setShowLedger(true)}>
               生成礼簿
             </button>
-            <button className="btn sm" onClick={exportCSV}>
+            <button className="btn ghost sm" onClick={exportCSV}>
               导出 CSV
             </button>
-            <button className="btn sm" onClick={copyLedgerText}>
+            <button className="btn ghost sm" onClick={copyLedgerText}>
               复制文本
             </button>
           </div>
