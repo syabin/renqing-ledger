@@ -145,8 +145,8 @@ export function StatsPage({ go }: { go: (r: Route) => void }) {
         <div className="chart-wrap">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={chartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e2da" vertical={false} />
-              <XAxis dataKey="name" tickLine={false} axisLine={{ stroke: '#d3cfc4' }} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#dce7f5" vertical={false} />
+              <XAxis dataKey="name" tickLine={false} axisLine={{ stroke: '#c3d5ec' }} />
               <YAxis
                 tickLine={false}
                 axisLine={false}
@@ -157,13 +157,13 @@ export function StatsPage({ go }: { go: (r: Route) => void }) {
                 formatter={(v: number) => [`¥${v.toLocaleString('zh-CN')}`, '']}
                 contentStyle={{
                   borderRadius: 8,
-                  border: '1px solid #e5e2da',
+                  border: '1px solid #dce7f5',
                   fontSize: 13,
                 }}
               />
               <Legend wrapperStyle={{ fontSize: 13 }} />
-              <Bar dataKey="随出" fill="#2f6b57" radius={[3, 3, 0, 0]} />
-              <Bar dataKey="收来" fill="#b23a2e" radius={[3, 3, 0, 0]} />
+              <Bar dataKey="随出" fill="#2563eb" radius={[3, 3, 0, 0]} />
+              <Bar dataKey="收来" fill="#c0392b" radius={[3, 3, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -205,7 +205,7 @@ export function StatsPage({ go }: { go: (r: Route) => void }) {
                           style={{
                             height: 7,
                             borderRadius: 4,
-                            background: '#2f6b57',
+                            background: '#2563eb',
                             width: `${(t.totals.give / maxType) * 100}%`,
                             marginBottom: 3,
                           }}
@@ -214,7 +214,7 @@ export function StatsPage({ go }: { go: (r: Route) => void }) {
                           style={{
                             height: 7,
                             borderRadius: 4,
-                            background: '#b23a2e',
+                            background: '#c0392b',
                             width: `${(t.totals.receive / maxType) * 100}%`,
                           }}
                         />
@@ -259,7 +259,7 @@ export function StatsPage({ go }: { go: (r: Route) => void }) {
                           style={{
                             height: 7,
                             borderRadius: 4,
-                            background: '#2f6b57',
+                            background: '#2563eb',
                             width: `${(r.totals.give / maxRel) * 100}%`,
                             marginBottom: 3,
                           }}
@@ -268,7 +268,7 @@ export function StatsPage({ go }: { go: (r: Route) => void }) {
                           style={{
                             height: 7,
                             borderRadius: 4,
-                            background: '#b23a2e',
+                            background: '#c0392b',
                             width: `${(r.totals.receive / maxRel) * 100}%`,
                           }}
                         />
